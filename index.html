@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Hacker - Premium Cyber Toolkit</title>
+    
+    <!-- Font Awesome 6 Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff0066;
+            --secondary: #00f7ff;
+            --accent-1: #9945ff;
+            --dark-1: #0a0a0f;
+            --dark-2: #12121c;
+            --dark-3: #1a1a2e;
+            --neon-pink: #ff00c1;
+            --neon-blue: #00f0ff;
+            --neon-green: #00ffaa;
+            --royal-gold: #ffd700;
+            --bg-color: #0a0a0f;
+            --card-bg: rgba(20, 20, 30, 0.9);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-color);
+            color: white;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Theme Classes */
+        body.theme-dark {
+            --primary: #ff0066;
+            --secondary: #00f7ff;
+            --bg-color: #0a0a0f;
+            --card-bg: rgba(20, 20, 30, 0.9);
+            color: white;
+        }
+        
+        body.theme-light {
+            --primary: #ff4400;
+            --secondary: #0066ff;
+            --bg-color: #f0f0f0;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            color: #1a1a2e;
+        }
+        
+        body.theme-neon {
+            --primary: #ff00ff;
+            --secondary: #00ffff;
+            --bg-color: #000000;
+            --card-bg: rgba(255, 0, 255, 0.2);
+            color: #ffffff;
+        }
+        
+        body.theme-green {
+            --primary: #00ff00;
+            --secondary: #00cc00;
+            --bg-color: #001100;
+            --card-bg: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+        }
+        
+        body.theme-blue {
+            --primary: #0066ff;
+            --secondary: #00ccff;
+            --bg-color: #000033;
+            --card-bg: rgba(0, 100, 255, 0.2);
+            color: #ffffff;
+        }
+        
+        body.theme-purple {
+            --primary: #9900ff;
+            --secondary: #cc00ff;
+            --bg-color: #1a0033;
+            --card-bg: rgba(153, 0, 255, 0.2);
+            color: #ffffff;
+        }
+
+        /* Background Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 102, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 247, 255, 0.15) 0%, transparent 50%);
+            z-index: -1;
+            transition: background 0.3s;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 102, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 247, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 50px rgba(255, 0, 102, 0.3);
+            transition: all 0.3s;
+        }
+
+        .premium-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            font-size: 2.8rem;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 18px 18px 55px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 30px rgba(0,247,255,0.3);
+        }
+
+        .premium-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent-1));
+            color: white;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--royal-gold), #ff5500);
+            color: var(--dark-1);
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border: 1px solid var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .contact-info i {
+            color: var(--neon-green);
+            font-size: 1.8rem;
+        }
+
+        .contact-info .phone-number {
+            color: var(--royal-gold);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+        }
+
+        .settings-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .settings-icon:hover {
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .logout-btn {
+            padding: 8px 20px;
+            background: rgba(255,0,102,0.2);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Settings Panel - Stars Effect */
+        .settings-panel {
+            position: absolute;
+            top: 80px;
+            right: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+            padding: 20px;
+            width: 280px;
+            display: none;
+            z-index: 1001;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .settings-panel.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .settings-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .theme-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-btn::before {
+            content: '★';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--royal-gold);
+            transition: top 0.3s;
+        }
+
+        .theme-btn:hover::before {
+            top: 5px;
+            animation: starFall 0.5s forwards;
+        }
+
+        @keyframes starFall {
+            0% { top: 5px; opacity: 1; }
+            50% { top: 20px; opacity: 0.5; }
+            100% { top: 50px; opacity: 0; }
+        }
+
+        .theme-btn.dark { background: #0a0a0f; color: white; border: 1px solid #ff0066; }
+        .theme-btn.light { background: #f0f0f0; color: black; border: 1px solid #ff4400; }
+        .theme-btn.neon { background: #000; color: #ff00ff; border: 1px solid #00ffff; }
+        .theme-btn.green { background: #001100; color: #00ff00; border: 1px solid #00ff00; }
+        .theme-btn.blue { background: #000033; color: #0066ff; border: 1px solid #00ccff; }
+        .theme-btn.purple { background: #1a0033; color: #9900ff; border: 1px solid #cc00ff; }
+
+        /* Admin Settings Panel */
+        .admin-settings-panel {
+            position: absolute;
+            top: 80px;
+            right: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            border: 2px solid var(--royal-gold);
+            padding: 20px;
+            width: 300px;
+            display: none;
+            z-index: 1001;
+        }
+
+        .admin-settings-panel.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        .admin-settings-panel h3 {
+            color: var(--royal-gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-settings-panel h4 {
+            color: var(--secondary);
+            margin: 15px 0 10px;
+            font-size: 1rem;
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .color-btn {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.05);
+            border-color: white;
+        }
+
+        .color-btn.primary-red { background: #ff0066; color: white; }
+        .color-btn.primary-orange { background: #ff5500; color: white; }
+        .color-btn.primary-green { background: #00ff00; color: black; }
+        .color-btn.secondary-blue { background: #00f7ff; color: black; }
+        .color-btn.secondary-purple { background: #9945ff; color: white; }
+        .color-btn.secondary-yellow { background: #ffaa00; color: black; }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: var(--card-bg);
+            margin: 20px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--royal-gold);
+            transition: all 0.3s;
+        }
+
+        .admin-title {
+            font-size: 2rem;
+            color: var(--royal-gold);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .section-box h3 {
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-form {
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+        }
+
+        .admin-form input {
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .admin-form button {
+            padding: 12px;
+            background: linear-gradient(135deg, var(--royal-gold), #ff5500);
+            border: none;
+            border-radius: 10px;
+            color: var(--dark-1);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .users-list {
+            display: grid;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            padding: 5px 15px;
+            background: rgba(255,0,102,0.3);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Tools Section */
+        .tools-section {
+            padding: 20px 30px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-1));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+
+        .tool-link {
+            display: inline-block;
+            padding: 10px 25px;
+            background: transparent;
+            border: 2px solid var(--secondary);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .tool-link:hover {
+            background: var(--secondary);
+            color: var(--dark-1);
+        }
+    </style>
+</head>
+<body class="theme-dark">
+    <div class="grid-overlay"></div>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="premium-icon">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <div class="login-header">
+                <h1>NOOR HACKER</h1>
+                <p>Premium Cyber Toolkit</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Enter Username">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Enter Password">
+            </div>
+            <button class="premium-btn btn-primary" onclick="userLogin()">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="premium-btn btn-admin" onclick="showAdminLogin()">
+                <i class="fas fa-user-secret"></i> Admin Login
+            </button>
+            
+            <!-- Contact Info with YOUR Number -->
+            <div class="contact-info">
+                <i class="fab fa-whatsapp"></i>
+                <span class="phone-number">03353578269</span>
+                <i class="fab fa-telegram"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboardPage">
+        <nav class="navbar">
+            <div class="nav-logo">NOOR<span style="color: var(--secondary);">HACKER</span></div>
+            <div class="nav-links">
+                <div class="user-badge" id="userBadge">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="currentUser">User</span>
+                </div>
+                <!-- Settings Icon with Star Effect -->
+                <div class="settings-icon" onclick="toggleSettings()" id="settingsIcon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Settings Panel for Users (with Star Effect) -->
+        <div class="settings-panel" id="settingsPanel">
+            <h3><i class="fas fa-palette"></i> Themes <span style="color: var(--royal-gold);">★</span></h3>
+            <div class="theme-buttons">
+                <button class="theme-btn dark" onclick="changeTheme('dark')"><i class="fas fa-moon"></i> Dark ★</button>
+                <button class="theme-btn light" onclick="changeTheme('light')"><i class="fas fa-sun"></i> Light ★</button>
+                <button class="theme-btn neon" onclick="changeTheme('neon')"><i class="fas fa-bolt"></i> Neon ★</button>
+                <button class="theme-btn green" onclick="changeTheme('green')"><i class="fas fa-leaf"></i> Green ★</button>
+                <button class="theme-btn blue" onclick="changeTheme('blue')"><i class="fas fa-water"></i> Blue ★</button>
+                <button class="theme-btn purple" onclick="changeTheme('purple')"><i class="fas fa-gem"></i> Purple ★</button>
+            </div>
+            <p style="color: var(--royal-gold); font-size: 0.9rem; text-align: center; margin-top: 10px;">
+                <i class="fas fa-star"></i> Click theme to see stars fall! <i class="fas fa-star"></i>
+            </p>
+        </div>
+
+        <!-- Admin Settings Panel (Extra Features for Admin) -->
+        <div class="admin-settings-panel" id="adminSettingsPanel">
+            <h3><i class="fas fa-crown"></i> Admin Settings</h3>
+            
+            <h4><i class="fas fa-palette"></i> Primary Color</h4>
+            <div class="color-options">
+                <button class="color-btn primary-red" onclick="changePrimaryColor('#ff0066')">Red</button>
+                <button class="color-btn primary-orange" onclick="changePrimaryColor('#ff5500')">Orange</button>
+                <button class="color-btn primary-green" onclick="changePrimaryColor('#00ff00')">Green</button>
+            </div>
+            
+            <h4><i class="fas fa-paint-brush"></i> Secondary Color</h4>
+            <div class="color-options">
+                <button class="color-btn secondary-blue" onclick="changeSecondaryColor('#00f7ff')">Blue</button>
+                <button class="color-btn secondary-purple" onclick="changeSecondaryColor('#9945ff')">Purple</button>
+                <button class="color-btn secondary-yellow" onclick="changeSecondaryColor('#ffaa00')">Yellow</button>
+            </div>
+            
+            <h4><i class="fas fa-sliders-h"></i> More Features</h4>
+            <div style="display: grid; gap: 8px;">
+                <button class="premium-btn" style="padding: 10px;" onclick="alert('Animation Speed Changed!')">
+                    <i class="fas fa-tachometer-alt"></i> Animation Speed
+                </button>
+                <button class="premium-btn" style="padding: 10px;" onclick="alert('Font Size Updated!')">
+                    <i class="fas fa-text-height"></i> Font Size
+                </button>
+                <button class="premium-btn" style="padding: 10px;" onclick="alert('Layout Changed!')">
+                    <i class="fas fa-th"></i> Grid Layout
+                </button>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL (Only visible to admin) -->
+        <div id="adminPanel" style="display: none;">
+            <div class="admin-panel">
+                <h2 class="admin-title"><i class="fas fa-crown"></i> Admin Control Panel</h2>
+                
+                <!-- Create User Section -->
+                <div class="section-box">
+                    <h3><i class="fas fa-user-plus"></i> Create New User</h3>
+                    <div class="admin-form">
+                        <input type="text" id="newUsername" placeholder="Enter Username">
+                        <input type="password" id="newPassword" placeholder="Enter Password">
+                        <button onclick="createUser()">
+                            <i class="fas fa-plus-circle"></i> Create User Account
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Users List Section -->
+                <div class="section-box">
+                    <h3><i class="fas fa-users"></i> Registered Users</h3>
+                    <div class="users-list" id="usersList"></div>
+                </div>
+
+                <!-- Add Tool Section -->
+                <div class="section-box">
+                    <h3><i class="fas fa-tools"></i> Add New Tool</h3>
+                    <div class="admin-form">
+                        <input type="text" id="toolName" placeholder="Tool Name">
+                        <input type="text" id="toolIcon" placeholder="Icon (e.g., fa-bug)">
+                        <input type="text" id="toolDesc" placeholder="Description">
+                        <input type="text" id="toolLink" placeholder="Link (URL)">
+                        <button onclick="addTool()">
+                            <i class="fas fa-plus"></i> Add Tool
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Contact Info -->
+                <div class="section-box">
+                    <h3><i class="fas fa-phone-alt"></i> Admin Contact</h3>
+                    <div style="display: flex; align-items: center; gap: 20px; font-size: 1.3rem;">
+                        <i class="fab fa-whatsapp" style="color: #25D366; font-size: 2rem;"></i>
+                        <span style="color: var(--royal-gold); font-size: 1.5rem; font-weight: bold;">03353578269</span>
+                        <i class="fab fa-telegram" style="color: #0088cc; font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOLS SECTION -->
+        <div class="tools-section">
+            <h2 class="section-title">
+                <span style="color: var(--primary);">PREMIUM</span> 
+                <span style="color: var(--secondary);">TOOLS</span>
+            </h2>
+            <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal" id="adminModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; z-index: 2000;">
+        <div style="background: var(--dark-3); border-radius: 20px; width: 90%; max-width: 400px; border: 2px solid var(--royal-gold);">
+            <div style="padding: 20px; background: linear-gradient(135deg, var(--royal-gold), #ff5500); border-radius: 18px 18px 0 0; display: flex; justify-content: space-between;">
+                <h2 style="color: var(--dark-1);"><i class="fas fa-crown"></i> Admin Login</h2>
+                <button onclick="closeAdminModal()" style="background: none; border: none; color: var(--dark-1); font-size: 2rem; cursor: pointer;">&times;</button>
+            </div>
+            <div style="padding: 30px 20px;">
+                <!-- Fixed Admin Credentials -->
+                <div style="background: rgba(255,215,0,0.1); border: 1px solid var(--royal-gold); border-radius: 10px; padding: 15px; margin-bottom: 20px; text-align: center;">
+                    <p style="color: var(--royal-gold); margin: 5px 0;"><i class="fas fa-user"></i> Username: <strong>admin</strong></p>
+                    <p style="color: var(--royal-gold); margin: 5px 0;"><i class="fas fa-key"></i> Password: <strong>admin123</strong></p>
+                </div>
+                
+                <!-- Admin Contact in Modal -->
+                <div style="background: rgba(0,255,0,0.1); border: 1px solid var(--neon-green); border-radius: 10px; padding: 10px; margin-bottom: 20px; text-align: center;">
+                    <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.5rem;"></i>
+                    <span style="color: white; font-size: 1.3rem; margin: 0 10px;">03353578269</span>
+                    <i class="fab fa-telegram" style="color: #0088cc; font-size: 1.5rem;"></i>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-user-secret"></i>
+                    <input type="text" id="adminUser" placeholder="Admin Username" value="admin">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="adminPass" placeholder="Admin Password" value="admin123">
+                </div>
+                <button class="premium-btn btn-admin" onclick="adminLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Login as Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATA STORAGE ==========
+        let tools = [];
+        let users = [];
+        
+        // Fixed Admin Credentials
+        const ADMIN_USERNAME = "admin";
+        const ADMIN_PASSWORD = "admin123";
+        
+        // Admin Phone Number
+        const ADMIN_PHONE = "03353578269";
+        
+        // Current User
+        let currentUser = null;
+        let isAdmin = false;
+
+        // ========== LOAD DATA ==========
+        function loadData() {
+            // Load tools
+            const savedTools = localStorage.getItem('noor_tools');
+            if (savedTools) {
+                tools = JSON.parse(savedTools);
+            } else {
+                // Default tools
+                tools = [
+                    { name: "NMAP Scanner", icon: "fa-network-wired", description: "Advanced network scanning tool", link: "#" },
+                    { name: "Metasploit", icon: "fa-bug", description: "Exploitation framework", link: "#" },
+                    { name: "Wireshark", icon: "fa-wifi", description: "Network protocol analyzer", link: "#" },
+                    { name: "SQLMap", icon: "fa-database", description: "SQL injection tool", link: "#" },
+                    { name: "John Ripper", icon: "fa-lock", description: "Password cracker", link: "#" },
+                    { name: "Burp Suite", icon: "fa-spider", description: "Web security testing", link: "#" }
+                ];
+                saveTools();
+            }
+            
+            // Load users
+            const savedUsers = localStorage.getItem('noor_users');
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+            } else {
+                users = [];
+                saveUsers();
+            }
+            
+            displayTools();
+        }
+
+        // ========== SAVE DATA ==========
+        function saveTools() {
+            localStorage.setItem('noor_tools', JSON.stringify(tools));
+        }
+        
+        function saveUsers() {
+            localStorage.setItem('noor_users', JSON.stringify(users));
+        }
+
+        // ========== THEME FUNCTIONS ==========
+        function changeTheme(theme) {
+            document.body.className = 'theme-' + theme;
+            
+            // Star effect on click
+            const star = document.createElement('i');
+            star.className = 'fas fa-star';
+            star.style.position = 'fixed';
+            star.style.top = '50%';
+            star.style.left = '50%';
+            star.style.color = 'var(--royal-gold)';
+            star.style.fontSize = '2rem';
+            star.style.zIndex = '9999';
+            star.style.animation = 'starFall 1s forwards';
+            document.body.appendChild(star);
+            
+            setTimeout(() => {
+                star.remove();
+            }, 1000);
+        }
+        
+        function changePrimaryColor(color) {
+            document.documentElement.style.setProperty('--primary', color);
+        }
+        
+        function changeSecondaryColor(color) {
+            document.documentElement.style.setProperty('--secondary', color);
+        }
+
+        // ========== TOGGLE SETTINGS ==========
+        function toggleSettings() {
+            if (isAdmin) {
+                // Admin sees both panels
+                const settingsPanel = document.getElementById('settingsPanel');
+                const adminPanel = document.getElementById('adminSettingsPanel');
+                
+                if (settingsPanel.classList.contains('show')) {
+                    settingsPanel.classList.remove('show');
+                    adminPanel.classList.remove('show');
+                } else {
+                    settingsPanel.classList.add('show');
+                    adminPanel.classList.add('show');
+                }
+            } else {
+                // Normal users only see theme panel
+                const panel = document.getElementById('settingsPanel');
+                panel.classList.toggle('show');
+                
+                // Close admin panel if open
+                document.getElementById('adminSettingsPanel').classList.remove('show');
+            }
+        }
+
+        // ========== DISPLAY TOOLS ==========
+        function displayTools() {
+            const grid = document.getElementById('toolsGrid');
+            if (tools.length === 0) {
+                grid.innerHTML = '<p style="color: rgba(255,255,255,0.5); text-align: center;">No tools available</p>';
+                return;
+            }
+            
+            grid.innerHTML = '';
+            tools.forEach(tool => {
+                grid.innerHTML += `
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas ${tool.icon}"></i></div>
+                        <h3>${tool.name}</h3>
+                        <p>${tool.description}</p>
+                        <a href="${tool.link}" class="tool-link" target="_blank">Launch Tool</a>
+                    </div>
+                `;
+            });
+        }
+
+        // ========== UPDATE USERS LIST ==========
+        function updateUsersList() {
+            const listDiv = document.getElementById('usersList');
+            if (users.length === 0) {
+                listDiv.innerHTML = '<p style="color: rgba(255,255,255,0.5);">No users created yet</p>';
+                return;
+            }
+            
+            listDiv.innerHTML = '';
+            users.forEach((user, index) => {
+                listDiv.innerHTML += `
+                    <div class="user-item">
+                        <span><i class="fas fa-user" style="color: var(--neon-green);"></i> ${user.username}</span>
+                        <button class="delete-btn" onclick="deleteUser(${index})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        // ========== CREATE USER (ADMIN ONLY) ==========
+        function createUser() {
+            if (!isAdmin) {
+                alert('Admin access required!');
+                return;
+            }
+            
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value.trim();
+            
+            if (!username || !password) {
+                alert('Please enter both username and password');
+                return;
+            }
+            
+            // Check if username already exists
+            if (users.some(u => u.username === username)) {
+                alert('Username already exists!');
+                return;
+            }
+            
+            // Create user
+            users.push({
+                username: username,
+                password: password
+            });
+            
+            saveUsers();
+            updateUsersList();
+            
+            // Clear form
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            
+            alert(`User '${username}' created successfully!`);
+        }
+
+        // ========== DELETE USER (ADMIN ONLY) ==========
+        function deleteUser(index) {
+            if (!isAdmin) {
+                alert('Admin access required!');
+                return;
+            }
+            
+            if (confirm(`Delete user '${users[index].username}'?`)) {
+                users.splice(index, 1);
+                saveUsers();
+                updateUsersList();
+            }
+        }
+
+        // ========== ADD TOOL (ADMIN ONLY) ==========
+        function addTool() {
+            if (!isAdmin) {
+                alert('Admin access required!');
+                return;
+            }
+            
+            const name = document.getElementById('toolName').value.trim();
+            const icon = document.getElementById('toolIcon').value.trim() || 'fa-toolbox';
+            const desc = document.getElementById('toolDesc').value.trim();
+            const link = document.getElementById('toolLink').value.trim() || '#';
+            
+            if (!name || !desc) {
+                alert('Please fill name and description');
+                return;
+            }
+            
+            tools.push({ name, icon, description: desc, link });
+            saveTools();
+            displayTools();
+            
+            // Clear form
+            document.getElementById('toolName').value = '';
+            document.getElementById('toolIcon').value = '';
+            document.getElementById('toolDesc').value = '';
+            document.getElementById('toolLink').value = '';
+            
+            alert('Tool added successfully!');
+        }
+
+        // ========== USER LOGIN ==========
+        function userLogin() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (!username || !password) {
+                alert('Please enter username and password');
+                return;
+            }
+            
+            // Check if user exists
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = username;
+                isAdmin = false;
+                
+                document.getElementById('currentUser').textContent = username;
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboardPage').style.display = 'block';
+                document.getElementById('adminPanel').style.display = 'none';
+                
+                // Close any open panels
+                document.getElementById('settingsPanel').classList.remove('show');
+                document.getElementById('adminSettingsPanel').classList.remove('show');
+                
+                alert(`Welcome ${username}!`);
+            } else {
+                alert('Invalid username or password!');
+            }
+        }
+
+        // ========== ADMIN LOGIN ==========
+        function adminLogin() {
+            const username = document.getElementById('adminUser').value.trim();
+            const password = document.getElementById('adminPass').value.trim();
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                currentUser = 'Admin';
+                
+                document.getElementById('currentUser').textContent = 'Admin';
+                document.getElementById('adminModal').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboardPage').style.display = 'block';
+                document.getElementById('adminPanel').style.display = 'block';
+                
+                // Close any open panels
+                document.getElementById('settingsPanel').classList.remove('show');
+                document.getElementById('adminSettingsPanel').classList.remove('show');
+                
+                updateUsersList();
+                alert('Welcome Admin!');
+            } else {
+                alert('Invalid admin credentials!');
+            }
+        }
+
+        // ========== SHOW ADMIN LOGIN MODAL ==========
+        function showAdminLogin() {
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        // ========== CLOSE ADMIN MODAL ==========
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        // ========== LOGOUT ==========
+        function logout() {
+            isAdmin = false;
+            currentUser = null;
+            
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+            
+            // Close panels
+            document.getElementById('settingsPanel').classList.remove('show');
+            document.getElementById('adminSettingsPanel').classList.remove('show');
+            
+            // Clear login fields
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // ========== CLOSE SETTINGS WHEN CLICKING OUTSIDE ==========
+        window.onclick = function(event) {
+            if (!event.target.matches('.settings-icon') && !event.target.matches('.settings-icon *')) {
+                document.getElementById('settingsPanel').classList.remove('show');
+                document.getElementById('adminSettingsPanel').classList.remove('show');
+            }
+        }
+
+        // ========== INITIALIZE ==========
+        window.onload = function() {
+            loadData();
+        }
+    </script>
+</body>
+</html>
